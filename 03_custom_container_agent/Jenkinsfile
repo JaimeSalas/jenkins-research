@@ -17,7 +17,9 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh 'docker build -t jaimesalas/jenkins-pipeline-demos:0.0.1 .'
+                dir("$WORKSPACE/solution") {
+                    sh 'docker build -t jaimesalas/jenkins-pipeline-demos:0.0.1 .'
+                }
             }
         }
         
