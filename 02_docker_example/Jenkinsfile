@@ -27,5 +27,13 @@ pipeline {
                 }
             }
         }
+
+        stage('Unit Test') {
+            steps {
+                dir("$WORKSPACE/solution") {
+                    sh 'npm test'
+                }
+            }
+        }
     }
 }
