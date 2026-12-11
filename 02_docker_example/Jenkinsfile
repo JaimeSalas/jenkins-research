@@ -16,5 +16,16 @@ pipeline {
                 sh 'ls -l "$WORKSPACE"'
             }
         }
+
+        stage('Build') {
+            steps {
+                dir("$WORKSPACE/solution") {
+                    sh '''
+                      npm install
+                      npm run build
+                    '''
+                }
+            }
+        }
     }
 }
