@@ -2,6 +2,7 @@ pipeline {
     agent {
         dockerfile {
             dir 'solution'
+            filename 'Dockerfile.node'
         }
     }
 
@@ -18,14 +19,19 @@ pipeline {
         stage('Build') {
             steps {
                 dir("$WORKSPACE/solution") {
-                    sh 'docker build -t jaimesalas/jenkins-pipeline-demos:0.0.1 .'
+                    sh '''
+                        npm install
+                        npm run build
+                    '''
                 }
             }
         }
         
         stage('Smoke Test') {
             steps {
-                sh 'docker run jaimesalas/jenkins-pipeline-demos:0.0.1'
+                dir("$WORKSPACE/solution") {
+                    sh 'npm test'
+                }
             }
         }
     }
