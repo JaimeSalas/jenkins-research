@@ -14,5 +14,17 @@ pipeline {
                 '''
             }
         }
+
+        stage('Build') {
+            steps {
+                sh 'docker build -t jaimesalas/jenkins-pipeline-demos:0.0.1 .'
+            }
+        }
+        
+        stage('Smoke Test') {
+            steps {
+                sh 'docker run jaimesalas/jenkins-pipeline-demos:0.0.1'
+            }
+        }
     }
 }
