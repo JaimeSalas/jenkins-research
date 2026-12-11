@@ -1,0 +1,24 @@
+def image 
+
+pipeline {
+    agent any
+
+    stages {
+        stage('Build') {
+            steps {
+                script {
+                    image = docker.build("jaimesalas/jenkins-pipeline-demos:0.0.1", "--pull -f solution/Dockerfile  solution")
+                }
+            }
+        }
+
+        stage('Smoke Test') {
+            steps {
+                script {
+                    container = image.run()
+                    container.stop()
+                }
+            }
+        }
+    }
+}
