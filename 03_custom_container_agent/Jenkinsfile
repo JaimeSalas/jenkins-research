@@ -1,0 +1,18 @@
+pipeline {
+    agent {
+        dockerfile {
+            dir 'solution'
+        }
+    }
+
+    stages {
+        stage('Verify') {
+            steps {
+                sh '''
+                    node --version
+                    npm version
+                '''
+            }
+        }
+    }
+}
