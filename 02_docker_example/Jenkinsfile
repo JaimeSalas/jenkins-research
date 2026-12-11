@@ -13,7 +13,7 @@ pipeline {
                   npm version
                 '''
                 sh 'printenv'
-                sk 'ls -l "$WORKSPACE'
+                sk 'ls -l "$WORKSPACE"'
             }
         }
     }
