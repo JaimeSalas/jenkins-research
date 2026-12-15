@@ -21,4 +21,12 @@ pipeline {
             }
         }
     }
+
+    post {
+        always {
+            node('built-in') {
+                sh 'docker rmi ${FULL_IMAGE} || true'
+            }
+        }
+    }
 }
