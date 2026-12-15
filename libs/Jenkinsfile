@@ -11,6 +11,22 @@ pipeline {
     }
 
     stages {
+        stage('Audit Nodejs 24 Dependencies') {
+            agent {
+                docker {
+                    image 'node:24-alpine'
+                }
+            }
+            steps {
+                dir("${WORKSPACE}/solution") {
+                    script {
+                        def helpers = load 'ci/helpers.groovy'
+                        helpers.runNpmAudit('high')
+                    }
+                }
+            }
+        }
+
         stage('Build Docker Image') {
             agent any
 
