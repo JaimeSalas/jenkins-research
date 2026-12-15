@@ -1,0 +1,30 @@
+@Library('my-shared-lib@main') _
+
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = "local-node24-app"
+        IMAGE_TAG  = "${env.BUILD_NUMBER}"
+        FULL_IMAGE = "${IMAGE_NAME}:${IMAGE_TAG}"
+        DIND_ARGS  = "--network=host -u root -v /var/run/docker.sock:/var/run/docker.sock"
+    }
+
+    stages {
+        stage('Build Docker Image') {
+            agent any
+
+            steps {
+                dir("${WORKSPACE}/solution") {
+                    sh 'docker build --network=host -t ${FULL_IMAGE} .'
+                }
+            }
+        }
+
+        stage('Scan Image') {
+            steps {
+                trivyScan(target: "${FULL_IMAGE}")
+            }
+        }
+    }
+}
