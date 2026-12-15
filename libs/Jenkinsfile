@@ -36,7 +36,8 @@ pipeline {
                 trivyScan(
                     target: "${FULL_IMAGE}",
                     severity: 'CRITICAL',
-                    failBuild: true
+                    failBuild: true,
+                    reportFile: 'docker-image-report.json'
                 )
             }
         }
