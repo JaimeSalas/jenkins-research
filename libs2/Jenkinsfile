@@ -23,7 +23,7 @@ pipeline {
 
         stage('Scan Image') {
             steps {
-                trivyScan(target: "${FULL_IMAGE}")
+                trivyScan2(target: "${FULL_IMAGE}")
             }
         }
     }
