@@ -28,12 +28,11 @@ pipeline {
                     image 'aquasec/trivy:latest'
                     args '--entrypoint=""'
                 }
-
-                steps {
-                    dir("${WORKSPACE}/solution") {
-                        sh 'trivy fs --scanners vuln --severity HIGH,CRITICAL --format json -o node-deps-report.json .'
-                        sh 'trivt config --severity HIGH,CRITICAL --exit-code 0 .'
-                    }
+            }
+            steps {
+                dir("${WORKSPACE}/solution") {
+                    sh 'trivy fs --scanners vuln --severity HIGH,CRITICAL --format json -o node-deps-report.json .'
+                    sh 'trivt config --severity HIGH,CRITICAL --exit-code 0 .'
                 }
             }
             post {
