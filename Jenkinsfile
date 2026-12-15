@@ -5,7 +5,7 @@ pipeline {
         IMAGE_NAME = "local-node24-app"
         IMAGE_TAG  = "${env.BUILD_NUMBER}"
         FULL_IMAGE = "${IMAGE_NAME}:${IMAGE_TAG}"
-        DIND_ARGS  = "--network jenkins-net -e DOCKER_HOST=tcp://docker:2376 -e DOCKER_CERT_PATH=/certs/client -e DOCKER_TLS_VERIFY=1 -v dind-certs:/certs/client:ro"
+        DIND_ARGS  = "--network jenkins -e DOCKER_HOST=tcp://docker:2376 -e DOCKER_CERT_PATH=/certs/client -e DOCKER_TLS_VERIFY=1 -v jenkins-docker-certs:/certs/client:ro"
     }
 
     stages {
