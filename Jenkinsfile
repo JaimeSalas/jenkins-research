@@ -9,7 +9,7 @@ pipeline {
                 }
             }
             steps {
-                dir("${WORSPACE}/solution")
+                dir("${WORKSPACE}/solution")
                 sh 'node -v'
                 sh 'node audit --audit-level=high'
             }
