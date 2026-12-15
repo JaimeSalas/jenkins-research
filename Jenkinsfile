@@ -11,7 +11,7 @@ pipeline {
             steps {
                 dir("${WORKSPACE}/solution") {
                     sh 'node -v'
-                    sh 'node audit --audit-level=high'
+                    sh 'npm audit --audit-level=high'
                 }
             }
         }
