@@ -70,6 +70,10 @@ pipeline {
                     args "--entrypoint=\"\" ${DIND_ARGS}"
                 }
             }
+            environment {
+                HOME = '/tmp'
+                TRIVY_CACHE_DIR = '/tmp/trivy-cache'
+            }
             steps {
                 dir("${WORKSPACE}/solution") {
                     // Trivy connects to DinD over DOCKER_HOST to scan the built image
