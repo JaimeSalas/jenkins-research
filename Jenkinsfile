@@ -55,7 +55,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                dir("${WORSPACE}/solution") {
+                dir("${WORKSPACE}/solution") {
 
                 }
                 sh 'docker build -t ${FULL_IMAGE} .'
