@@ -54,6 +54,8 @@ pipeline {
         // }
 
         stage('Build Docker Image') {
+            agent any
+            
             steps {
                 dir("${WORKSPACE}/solution") {
                     sh 'docker build -t ${FULL_IMAGE} .'
