@@ -1,4 +1,4 @@
-@library('my-shared-lib@main') _ 
+@Library('my-shared-lib@main') _ 
 
 pipeline {
     agent none 
