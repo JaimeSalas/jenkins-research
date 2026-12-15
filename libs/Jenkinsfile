@@ -20,7 +20,7 @@ pipeline {
             steps {
                 dir("${WORKSPACE}/solution") {
                     script {
-                        def helpers = load 'ci/helpers.groovy'
+                        def helpers = load '../ci/helpers.groovy'
                         helpers.runNpmAudit('high')
                     }
                 }
