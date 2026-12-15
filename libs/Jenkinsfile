@@ -20,6 +20,26 @@ pipeline {
                 }
             }
         }
+
+        stage('Scan Image') {
+            agent {
+                docker {
+                    image 'aquasec/trivy:latest'
+                    args "--entrypoint=\"\" ${DIND_ARGS}"
+                }
+            }
+            environment {
+                HOME = '/tmp'
+                TRIVY_CACHE_DIR = '/tmp/trivy-cache'
+            }
+            steps {
+                trivyScan(
+                    target: "${FULL_IMAGE}",
+                    severity: 'CRITICAL',
+                    failBuild: true
+                )
+            }
+        }
     }
 
     post {
