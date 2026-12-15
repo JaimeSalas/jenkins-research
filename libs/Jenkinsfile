@@ -7,7 +7,7 @@ pipeline {
         IMAGE_NAME = "local-node24-app"
         IMAGE_TAG  = "${env.BUILD_NUMBER}"
         FULL_IMAGE = "${IMAGE_NAME}:${IMAGE_TAG}"
-        DIND_ARGS  = "-u root -v /var/run/docker.sock:/var/run/docker.sock"
+        DIND_ARGS  = "--network=host -u root -v /var/run/docker.sock:/var/run/docker.sock"
     }
 
     stages {
