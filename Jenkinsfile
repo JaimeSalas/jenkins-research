@@ -5,7 +5,7 @@ pipeline {
         IMAGE_NAME = "local-node24-app"
         IMAGE_TAG  = "${env.BUILD_NUMBER}"
         FULL_IMAGE = "${IMAGE_NAME}:${IMAGE_TAG}"
-        // DIND_ARGS  = "--network jenkins-net -e DOCKER_HOST=tcp://docker:2376 -e DOCKER_CERT_PATH=/certs/client -e DOCKER_TLS_VERIFY=1 -v dind-certs:/certs/client:ro"
+        DIND_ARGS  = "--network jenkins-net -e DOCKER_HOST=tcp://docker:2376 -e DOCKER_CERT_PATH=/certs/client -e DOCKER_TLS_VERIFY=1 -v dind-certs:/certs/client:ro"
     }
 
     stages {
@@ -55,10 +55,31 @@ pipeline {
 
         stage('Build Docker Image') {
             agent any
-            
+
             steps {
                 dir("${WORKSPACE}/solution") {
                     sh 'docker build -t ${FULL_IMAGE} .'
+                }
+            }
+        }
+
+        stage('Scan Built Docker Image') {
+            agent {
+                docker {
+                    image 'aquasec/trivy:latest'
+                    args "--entrypoint=\"\" ${DIND_ARGS}"
+                }
+            }
+            steps {
+                dir("${WORKSPACE}/solution") {
+                    // Trivy connects to DinD over DOCKER_HOST to scan the built image
+                    sh 'trivy image --severity HIGH,CRITICAL --format json -o docker-image-report.json ${FULL_IMAGE} || true'
+                    sh 'trivy image --severity HIGH,CRITICAL --exit-code 1 ${FULL_IMAGE}'
+                }
+            }
+            post {
+                always {
+                    archiveArtifacts artifacts: 'solution/docker-image-report.json', allowEmptyArchive: true
                 }
             }
         }
