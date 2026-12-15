@@ -16,7 +16,7 @@ pipeline {
 
             steps {
                 dir("${WORKSPACE}/solution") {
-                    sh 'docker build -t ${FULL_IMAGE} .'
+                    sh 'docker build --network=host -t ${FULL_IMAGE} .'
                 }
             }
         }
