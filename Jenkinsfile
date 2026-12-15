@@ -29,6 +29,10 @@ pipeline {
                     args '--entrypoint=""'
                 }
             }
+            environment {
+                HOME = '/tmp'
+                TRIVY_CACHE_DIR = '/tmp/trivy-cache'
+            }
             steps {
                 dir("${WORKSPACE}/solution") {
                     sh 'trivy fs --scanners vuln --severity HIGH,CRITICAL --format json -o node-deps-report.json .'
